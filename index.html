@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06152f">
+<title>Rush Café – Julepresentasjon skjerm 2</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#06152f; }
+#slide { display:block; width:100vw; height:100vh; object-fit:fill; }
+</style>
+</head>
+<body>
+<img id="slide" src="jule-slide-06.jpg" alt="Rush Café">
+<script>
+(function () {
+  // Starter på bilde 6 og går bakover, slik at skjerm 1 og 2 viser ulike bilder.
+  var slides = [
+    "jule-slide-06.jpg", "jule-slide-05.jpg", "jule-slide-04.jpg",
+    "jule-slide-03.jpg", "jule-slide-02.jpg", "jule-slide-01.jpg",
+    "jule-slide-10.jpg", "jule-slide-09.jpg", "jule-slide-08.jpg",
+    "jule-slide-07.jpg"
+  ];
+  var current = 0;
+  var screen = document.getElementById("slide");
+  for (var i = 0; i < slides.length; i++) {
+    var preload = new Image();
+    preload.src = slides[i];
+  }
+  window.setInterval(function () {
+    current = (current + 1) % slides.length;
+    screen.src = slides[current];
+  }, 4000);
+}());
+</script>
+</body>
+</html>
